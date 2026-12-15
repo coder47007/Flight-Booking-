@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { travelGallery } from '../data/gallery';
-import { useTrendingDestinations, formatLastUpdated } from '../hooks/useTrendingDestinations';
 import FlightPriceComparison from '../components/FlightPriceComparison';
 import HotelDealsSection from '../components/HotelDealsSection';
-import PromoCards from '../components/PromoCards';
 import SEO from '../components/SEO';
 
 function Home() {
@@ -19,9 +17,6 @@ function Home() {
         passengers: 1,
         rooms: 1
     });
-
-    // Real-time trending destinations - auto-refreshes every 5 minutes
-    const { trending, lastUpdated, refresh } = useTrendingDestinations(8, 5);
 
     const AFFILIATE_MARKER = '690795';
 
@@ -253,66 +248,6 @@ function Home() {
                             checkOut={formData.checkOut}
                         />
                     )}
-                </div>
-
-                {/* Features */}
-                <div className="features-grid">
-                    <div className="feature-card">
-                        <div className="feature-icon">✈️</div>
-                        <h3>500+ Airlines</h3>
-                        <p>Compare prices from major airlines worldwide</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon">🏨</div>
-                        <h3>2M+ Hotels</h3>
-                        <p>Find the perfect stay at the best price</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon">💰</div>
-                        <h3>Best Prices</h3>
-                        <p>We compare to find you the lowest fares</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon">🔒</div>
-                        <h3>Secure Booking</h3>
-                        <p>Book directly with trusted providers</p>
-                    </div>
-                </div>
-
-                {/* Professional Promo Cards with Travel Images */}
-                <PromoCards />
-
-                {/* Scroll Indicator */}
-                <div className="scroll-indicator" onClick={() => window.scrollBy({ top: 500, behavior: 'smooth' })}>
-                    Scroll to explore
-                </div>
-            </section>
-
-            {/* Trending Destinations - Auto-refreshes every 5 minutes */}
-            <section className="home-section">
-                <div className="section-header">
-                    <h2>🔥 Trending Destinations</h2>
-                    <div className="trending-meta">
-                        <span className="last-updated">Updated {formatLastUpdated(lastUpdated)}</span>
-                        <button className="refresh-btn" onClick={refresh} title="Refresh trending">🔄</button>
-                    </div>
-                    <Link to="/destinations" className="view-all">View All →</Link>
-                </div>
-                <div className="destinations-grid home-destinations">
-                    {trending.map((dest, index) => (
-                        <div
-                            key={dest.id}
-                            className="destination-card clickable trending"
-                            onClick={() => window.open(dest.url, '_blank', 'noopener,noreferrer')}
-                            style={{ animationDelay: `${index * 0.05}s` }}
-                        >
-                            {index < 3 && <span className="trending-badge">🔥 Hot</span>}
-                            <span className="dest-emoji">{dest.emoji}</span>
-                            <span className="dest-city">{dest.city}</span>
-                            <span className="dest-country">{dest.country}</span>
-                            <span className="dest-price">{dest.avgFlightPrice}</span>
-                        </div>
-                    ))}
                 </div>
             </section>
 
