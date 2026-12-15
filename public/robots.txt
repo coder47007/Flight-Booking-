@@ -5,7 +5,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://flight-booking-ebon.vercel.app/sitemap.xml
+Sitemap: https://skystay-flights.vercel.app/sitemap.xml
 
 # Allow Google and Bing specifically
 User-agent: Googlebot

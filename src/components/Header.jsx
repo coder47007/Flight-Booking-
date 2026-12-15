@@ -34,9 +34,6 @@ function Header() {
                     <Link to="/deals" className={`nav-link ${isActive('/deals') ? 'active' : ''}`}>
                         Deals
                     </Link>
-                    <Link to="/blog" className={`nav-link ${isActive('/blog') ? 'active' : ''}`}>
-                        Travel Blog
-                    </Link>
                     <Link to="/travel-hacks" className={`nav-link ${isActive('/travel-hacks') ? 'active' : ''}`}>
                         Travel Hacks
                     </Link>
@@ -67,7 +64,6 @@ function Header() {
                     <Link to="/destinations" onClick={() => setMobileMenuOpen(false)}>Destinations</Link>
                     <Link to="/gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</Link>
                     <Link to="/deals" onClick={() => setMobileMenuOpen(false)}>Deals</Link>
-                    <Link to="/blog" onClick={() => setMobileMenuOpen(false)}>Travel Blog</Link>
                     <Link to="/travel-hacks" onClick={() => setMobileMenuOpen(false)}>Travel Hacks</Link>
                     <div className="mobile-theme-toggle">
                         <ThemeToggle />

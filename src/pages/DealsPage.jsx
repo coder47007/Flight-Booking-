@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { seoPages, getSeoPageBySlug, getAffiliateLinksForDeal } from '../data/seoPages';
 import FlightPriceComparison from '../components/FlightPriceComparison';
 import HotelDealsSection from '../components/HotelDealsSection';
+import SEO from '../components/SEO';
 
 /**
  * DealsPage - SEO-optimized flight deals page
@@ -20,6 +21,12 @@ function DealsPage() {
     if (!page) {
         return (
             <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
+                <SEO
+                    title="Deal Not Found | SkyStay"
+                    description="The requested flight deal page was not found on SkyStay."
+                    path={`/deals/${slug || ''}`}
+                    robots="noindex, nofollow"
+                />
                 <h1>Deal Not Found</h1>
                 <p>Sorry, we couldn't find that deal page.</p>
                 <Link to="/deals" className="btn btn-primary">View All Deals</Link>
@@ -31,7 +38,11 @@ function DealsPage() {
 
     return (
         <div className="deals-page">
-            {/* SEO Meta - Would be handled by react-helmet in production */}
+            <SEO
+                title={page.metaTitle || `${page.title} | SkyStay`}
+                description={page.metaDescription || page.content.intro.slice(0, 155)}
+                path={`/deals/${page.slug}`}
+            />
 
             {/* Hero */}
             <header
@@ -201,6 +212,11 @@ function DealsPage() {
 function DealsDirectory() {
     return (
         <div className="deals-directory">
+            <SEO
+                title="Cheap Flight Deals & Route Guides | SkyStay"
+                description="Browse the cheapest flight routes, airline comparisons, and travel deal guides to save on international and domestic airfare."
+                path="/deals"
+            />
             <div className="container">
                 <h1>✈️ Flight Deals & Travel Guides</h1>
                 <p className="deals-directory-intro">

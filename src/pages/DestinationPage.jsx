@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getDestinationById, destinations } from '../data/destinations';
 import HotelDealsSection from '../components/HotelDealsSection';
 import CarRentalComparison from '../components/CarRentalComparison';
+import SEO from '../components/SEO';
 
 function DestinationPage() {
     const { id } = useParams();
@@ -10,6 +11,12 @@ function DestinationPage() {
     if (!destination) {
         return (
             <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
+                <SEO
+                    title="Destination Not Found | SkyStay"
+                    description="The requested destination page was not found on SkyStay."
+                    path={`/destinations/${id || ''}`}
+                    robots="noindex, nofollow"
+                />
                 <h1>Destination Not Found</h1>
                 <Link to="/destinations" className="btn btn-primary">View All Destinations</Link>
             </div>
@@ -21,6 +28,11 @@ function DestinationPage() {
 
     return (
         <div className="destination-detail-page">
+            <SEO
+                title={`Cheap Flights to ${destination.city}, ${destination.country} | SkyStay`}
+                description={`Compare cheap flights, hotels, and car rentals in ${destination.city}, ${destination.country}. Find the best time to visit ${destination.city} and save on your next trip.`}
+                path={`/destinations/${destination.id}`}
+            />
             {/* Hero */}
             <header
                 className="dest-detail-hero"
@@ -160,11 +172,11 @@ function DestinationPage() {
                         </div>
 
                         <div className="sidebar-widget">
-                            <h3>📚 Travel Guides</h3>
+                            <h3>📚 Travel Resources</h3>
                             <ul className="guide-links">
-                                <li><Link to="/blog">Read Our Travel Blog</Link></li>
-                                <li><Link to="/blog/best-time-to-book-international-flights">When to Book Flights</Link></li>
-                                <li><Link to="/blog/top-10-budget-airlines-for-cheap-travel">Budget Airlines Guide</Link></li>
+                                <li><Link to="/deals">Browse Flight Deals</Link></li>
+                                <li><Link to="/travel-hacks">Visa & Travel Hacks</Link></li>
+                                <li><Link to="/destinations">Explore All Destinations</Link></li>
                             </ul>
                         </div>
                     </aside>

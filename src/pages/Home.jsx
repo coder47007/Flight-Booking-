@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { blogPosts } from '../data/blogPosts';
 import { travelGallery } from '../data/gallery';
 import { useTrendingDestinations, formatLastUpdated } from '../hooks/useTrendingDestinations';
 import FlightPriceComparison from '../components/FlightPriceComparison';
 import HotelDealsSection from '../components/HotelDealsSection';
 import PromoCards from '../components/PromoCards';
+import SEO from '../components/SEO';
 
 function Home() {
     const [searchType, setSearchType] = useState('flights');
@@ -94,10 +94,14 @@ function Home() {
     };
 
     const today = new Date().toISOString().split('T')[0];
-    const recentPosts = blogPosts.slice(0, 3);
 
     return (
         <div className="home-page">
+            <SEO
+                title="SkyStay - Find Cheap Flights & Hotels | Compare 500+ Airlines"
+                description="Compare flight prices from 500+ airlines and hotel prices from 2M+ properties. Find the cheapest flights to Dubai, London, Paris, Tokyo and more. Book now and save up to 40%!"
+                path="/"
+            />
             {/* Hero Section */}
             <section className="hero-section">
                 {/* Floating Clouds - Pure CSS Animation */}
@@ -312,26 +316,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Latest Blog Posts */}
-            <section className="home-section">
-                <div className="section-header">
-                    <h2>Travel Tips & Guides</h2>
-                    <Link to="/blog" className="view-all">View All →</Link>
-                </div>
-                <div className="blog-preview-grid">
-                    {recentPosts.map(post => (
-                        <Link key={post.id} to={`/blog/${post.slug}`} className="blog-preview-card">
-                            <img src={post.image} alt={post.title} loading="lazy" />
-                            <div className="blog-preview-content">
-                                <span className="blog-category-small">{post.category}</span>
-                                <h3>{post.title}</h3>
-                                <p>{post.excerpt.slice(0, 100)}...</p>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
-
             {/* Luxury Hotels Showcase */}
             <section className="home-section">
                 <div className="section-header">
@@ -478,7 +462,7 @@ function Home() {
                 </p>
                 <p>
                     Our powerful search engine scans multiple booking sites in real-time, ensuring you
-                    always get the lowest prices available. Plus, with our expert travel blog and
+                    always get the lowest prices available. Plus, with our travel hacks and
                     destination guides, you'll have all the information you need to plan the perfect trip.
                 </p>
             </section>

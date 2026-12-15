@@ -1,8 +1,14 @@
 import React from 'react';
+import SEO from '../components/SEO';
 
 const PrivacyPolicy = () => {
     return (
         <div className="max-w-4xl mx-auto px-4 py-12">
+            <SEO
+                title="Privacy Policy | SkyStay"
+                description="Read the SkyStay Privacy Policy to learn how we handle and protect your information."
+                path="/privacy-policy"
+            />
             <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">Privacy Policy</h1>
 
             <div className="prose dark:prose-invert max-w-none">

@@ -1,8 +1,14 @@
 import React from 'react';
+import SEO from '../components/SEO';
 
 const TermsOfService = () => {
     return (
         <div className="max-w-4xl mx-auto px-4 py-12">
+            <SEO
+                title="Terms of Service | SkyStay"
+                description="Review the SkyStay Terms of Service governing your use of our flight and hotel comparison website."
+                path="/terms-of-service"
+            />
             <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">Terms of Service</h1>
 
             <div className="prose dark:prose-invert max-w-none">

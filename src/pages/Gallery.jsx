@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { travelGallery } from '../data/gallery';
+import SEO from '../components/SEO';
 
 function Gallery() {
     const [activeTab, setActiveTab] = useState('destinations');
@@ -20,6 +21,11 @@ function Gallery() {
 
     return (
         <div className="gallery-page">
+            <SEO
+                title="Travel Inspiration Gallery - Flights, Hotels & Experiences | SkyStay"
+                description="Explore dream destinations, luxury hotels, curated experiences, and car rentals in the SkyStay travel gallery."
+                path="/gallery"
+            />
             {/* Hero */}
             <section className="gallery-hero">
                 <div className="container">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SEO from '../components/SEO';
 
 const ContactUs = () => {
     const [formData, setFormData] = useState({
@@ -22,6 +23,11 @@ const ContactUs = () => {
 
     return (
         <div className="contact-page">
+            <SEO
+                title="Contact Us | SkyStay"
+                description="Get in touch with the SkyStay team for questions, feedback, or partnership inquiries."
+                path="/contact-us"
+            />
             <div className="container">
                 <h1 className="page-title">Contact Us</h1>
 

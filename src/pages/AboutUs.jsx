@@ -1,8 +1,14 @@
 import React from 'react';
+import SEO from '../components/SEO';
 
 const AboutUs = () => {
     return (
         <div className="max-w-4xl mx-auto px-4 py-12">
+            <SEO
+                title="About Us | SkyStay"
+                description="Learn about SkyStay and our mission to help travelers compare cheap flights from 500+ airlines and 2 million hotels worldwide."
+                path="/about-us"
+            />
             <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">About Us</h1>
 
             <div className="prose dark:prose-invert max-w-none">

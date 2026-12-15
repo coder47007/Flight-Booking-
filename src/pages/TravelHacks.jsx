@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { blogPosts } from '../data/blogPosts';
 import { travelRequirements } from '../data/travelRequirements';
 import { travelDestinations } from '../data/travelDestinations';
+import SEO from '../components/SEO';
 
 
 // Helper to get weather icon
@@ -283,6 +283,11 @@ const TravelHacks = () => {
 
     return (
         <div className="travel-hacks-page-modern">
+            <SEO
+                title="Travel Hacks & Visa Requirements | SkyStay"
+                description="Check entry requirements, visa rules, safety ratings, live weather, and insider travel hacks for top destinations worldwide."
+                path="/travel-hacks"
+            />
             {/* Hero Section */}
             <div className="hacks-hero-modern">
                 <div className="hero-bg-shapes">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { destinations } from '../data/destinations';
+import SEO from '../components/SEO';
 
 function Destinations() {
     const [activeTab, setActiveTab] = useState('All');
@@ -16,6 +17,11 @@ function Destinations() {
 
     return (
         <div className="gallery-page">
+            <SEO
+                title="Explore 50+ Top Travel Destinations | SkyStay"
+                description="Discover 50+ popular travel destinations across Europe, Asia, North America, and more. Compare cheap flights and hotels with SkyStay."
+                path="/destinations"
+            />
             {/* Hero */}
             <section className="gallery-hero">
                 <div className="container">
